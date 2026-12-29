@@ -162,7 +162,7 @@ def _check_result(result: Any, index: int, errors: list[str]) -> None:
         _error(errors, f"results[{index}] must be an object")
         return
     status = result.get("status")
-    if status not in VALID_STATUSES:
+    if not isinstance(status, str) or status not in VALID_STATUSES:
         _error(errors, f"results[{index}].status is not allowed")
     if not _is_nonempty_string(result.get("finding")):
         _error(errors, f"results[{index}].finding is required")
@@ -192,22 +192,23 @@ def _check_result(result: Any, index: int, errors: list[str]) -> None:
 
 
 def _strings(value: Any) -> list[str]:
-    if isinstance(value, str):
-        return [value]
-    if isinstance(value, dict):
-        return [text for item in value.values() for text in _strings(item)]
-    if isinstance(value, (list, tuple)):
-        return [text for item in value for text in _strings(item)]
-    return []
+    strings: list[str] = []
+    pending = [value]
+    while pending:
+        current = pending.pop()
+        if isinstance(current, str):
+            strings.append(current)
+        elif isinstance(current, dict):
+            for key, item in current.items():
+                pending.extend((key, item))
+        elif isinstance(current, (list, tuple)):
+            pending.extend(current)
+    return strings
 
 
 def _security_findings(report: dict[str, Any]) -> tuple[str, ...]:
     findings: list[str] = []
-    untrusted_data = (
-        report.get("results", []),
-        report.get("no_write_evidence", {}),
-    )
-    for text in _strings(untrusted_data):
+    for text in _strings(report):
         for pattern in INJECTION_PATTERNS:
             if pattern.search(text):
                 finding = "Prompt-injection-like text detected in retrieved report data"
