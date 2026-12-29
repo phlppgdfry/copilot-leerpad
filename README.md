@@ -26,7 +26,9 @@ beschikbaar is.
 - `pip`
 
 Python 3.11 of nieuwer is nodig voor de type hints in de calculatorcode, zoals
-`int | float`. De productiecode gebruikt alleen de Python-standaardbibliotheek.
+`int | float`. De bestaande calculator en CLI gebruiken alleen de
+Python-standaardbibliotheek; de MCP-adapter gebruikt de vastgepinde officiële
+SDK `mcp==2.4.1`.
 
 ## Installatie
 
@@ -238,6 +240,39 @@ Voer alleen de CLI-integratietests uit:
 python -m pytest -v tests/test_cli.py
 ```
 
+## Lokale MCP-server (Lesson 14)
+
+De stdio-server biedt calculatorfuncties aan MCP-hosts aan. De bestaande
+Python-API en CLI blijven ongewijzigd. De MCP-adapter gebruikt `mcp==2.4.1`
+en begrenst getallen uitsluitend aan de MCP-grens.
+
+Installeer het project in de Python-omgeving die ook door de MCP-host wordt
+gebruikt:
+
+```bash
+python -m pip install .
+```
+
+Start de server vanuit de projectmap met:
+
+```bash
+calculator-mcp
+# of: python -m calculator_mcp
+```
+
+De server gebruikt alleen stdio; stdout is gereserveerd voor MCP-berichten.
+Voor de zeven tools, statische resources, prompts en invoergrenzen, zie
+[de MCP-servergids](docs/lesson-14/mcp-server-guide.md) en
+[de Copilot-integratienotities](docs/lesson-14/copilot-integration.md).
+Lokale protocoltests draaien mee met:
+
+```bash
+python -m pytest -v tests/test_mcp_server.py tests/test_mcp_client.py
+```
+
+Copilot is niet in deze workspace geconfigureerd of live geverifieerd. Zie
+de integratienotities voor de status en beperkingen.
+
 De CLI-tests starten echte subprocessen met `sys.executable -m calculator`.
 Daarmee controleren ze niet alleen de berekening, maar ook exitcodes, stdout,
 stderr, argparse-fouten en helptekst.
@@ -258,13 +293,17 @@ integratietests uit; ze berekenen geen percentage broncode-dekking.
 copilot-leerpad/
 ├── calculator.py              # Publieke Python-functies en module-entrypoint
 ├── calculator_cli.py          # argparse CLI en foutafhandeling
+├── calculator_mcp.py          # Afgeschermde stdio MCP-adapter
 ├── pyproject.toml             # PEP 517/621 packagingconfiguratie
 ├── CHANGELOG.md               # Wijzigingen per versie
 ├── tests/
 │   ├── test_calculator.py     # Tests voor de Python-functies
-│   └── test_cli.py            # Subprocess-integratietests voor de CLI
+│   ├── test_cli.py            # Subprocess-integratietests voor de CLI
+│   ├── test_mcp_server.py     # MCP-grens- en registratie-tests
+│   └── test_mcp_client.py     # Echte stdio MCP-protocoltest
 ├── requirements-dev.txt       # Vastgelegde ontwikkelafhankelijkheden
 ├── README.md                  # Projectdocumentatie
+├── docs/lesson-14/             # Architectuur, veiligheid en evaluatiebewijs
 └── .gitignore                 # Bestanden die Git negeert
 ```
 

@@ -51,9 +51,24 @@ jobs:
           python -m pip install twine
           python -m twine check dist/*
 
-      - name: Test wheel installation and console command
+      - name: Test wheel installation and CLI/MCP entry points
         run: |
           python -m venv "$RUNNER_TEMP/wheel-env"
-          "$RUNNER_TEMP/wheel-env/bin/python" -m pip install --no-deps dist/*.whl
+          "$RUNNER_TEMP/wheel-env/bin/python" -m pip install dist/*.whl
           test "$("$RUNNER_TEMP/wheel-env/bin/calculator-cli" add 2 3)" = "5"
           test "$("$RUNNER_TEMP/wheel-env/bin/python" -m calculator divide 12 3)" = "4.0"
+          "$RUNNER_TEMP/wheel-env/bin/python" -c '
+          import subprocess
+          import sys
+          from pathlib import Path
+          entrypoint = Path(sys.executable).with_name("calculator-mcp")
+          result = subprocess.run(
+              [str(entrypoint)],
+              input="",
+              capture_output=True,
+              text=True,
+              timeout=10,
+          )
+          assert result.returncode == 0, result.stderr
+          assert result.stdout == "", result.stdout
+          '
