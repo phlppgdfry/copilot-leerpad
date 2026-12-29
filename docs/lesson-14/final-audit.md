@@ -28,7 +28,10 @@ implemented, and focused plus full suites were rerun.
 - The local review and test agents ran on Python 3.14.10.
 - GitHub Actions passed on Python 3.11–3.14; CodeQL passed for Actions and
   Python. See `test-evidence.md`.
+- PR #22 was squash-merged as
+  `38c52fe5c59cb98df3d384b3e4d08890bde1a2ff`; local post-merge validation
+  passed and `main` is clean and synchronized.
 - Live Copilot tool discovery and invocation remain not tested.
 - Tester/Reviewer results are independent agent assessments, not formal
   human approval.
-- The PR is open, unmerged, and has no formal GitHub review recorded.
+- No formal GitHub review was recorded; no branch-protection rule was present.

@@ -1,11 +1,11 @@
-# Lesson 14: Final implementation report
+# Lesson 14 — Final Completion Report
 
 ## Status
 
-**Local implementation: PASS. Overall Lesson 14 technical status:
-CONDITIONAL PASS.** Local tests, all Python CI matrix jobs, and CodeQL passed.
-The PR remains unmerged, live Copilot invocation was unavailable, and the
-learning assessment is pending. See
+**TECHNICAL PASS. LEARNING ASSESSMENT PENDING.** The implementation, CI,
+merge, and post-merge checks passed. The lesson is not fully complete until
+the learner completes the knowledge check and practical challenge. Live
+Copilot integration was unavailable and is recorded as not tested. See
 `test-evidence.md`, `final-audit.md`, `copilot-integration.md`, and
 `learning-assessment.md`.
 
@@ -32,13 +32,20 @@ learning assessment is pending. See
 - Independent Tester: **CONDITIONAL PASS**; follow-up assertion gap was
   tightened, and the latest focused/full tests passed.
 - Lesson 14 weighted evaluation: **89/100** (subjective reviewer judgment);
-  overall lesson status remains conditional because the PR is not merged and
-  learning assessment is not complete.
-- PR #22: <https://github.com/phlppgdfry/copilot-leerpad/pull/22>, open,
-  targeting `main`; Python 3.11–3.14 CI and CodeQL passed.
+  automated results and subjective scoring are distinguished in
+  `evaluations.md`.
+- PR #22: <https://github.com/phlppgdfry/copilot-leerpad/pull/22>, merged to
+  `main` by squash.
 - Implementation commit: `125b07f6c16d38a87f46fa0373190aa8962e4ce7`.
-- Merge: **NOT PERFORMED**; separate explicit authorization required.
+- Documentation evidence commit before merge: `e626189d5a2a2256f0c5b65f0df6dd047c91f202`.
+- Squash merge commit: `38c52fe5c59cb98df3d384b3e4d08890bde1a2ff`.
+- Python 3.11–3.14 GitHub Actions and CodeQL: **PASS**.
+- Post-merge local suite: **156 passed**; both validators and `git diff --check`
+  passed; CLI smoke behavior unchanged.
 - Issue: no Lesson 14 issue was created or closed.
-- Copilot live registration/discovery/invocation: **NOT TESTED / BLOCKED**.
+- Copilot live registration/discovery/invocation: **NOT TESTED** because no
+  Copilot extension was found in the inspected VS Code installation.
 - Learning assessment and practical challenge: **PENDING learner response**.
+- Lesson 15 readiness: **PENDING** learner assessment; do not start
+  automatically.
 - No deployment or release was performed.

@@ -73,28 +73,45 @@ secret-scanning product.
 ## GitHub CI and PR evidence
 
 - PR: [#22](https://github.com/phlppgdfry/copilot-leerpad/pull/22), targeting
-  `main`.
-- Verified PR head: `125b07f6c16d38a87f46fa0373190aa8962e4ce7`;
+  `main`; merged at `2026-12-29T22:01:57Z`.
+- Implementation commit: `125b07f6c16d38a87f46fa0373190aa8962e4ce7`.
+- Final PR head before merge: `e626189d5a2a2256f0c5b65f0df6dd047c91f202`;
   base SHA: `989ca6a7a67e8333d52f76ae11f399d404674586`.
 - Python CI run
-  [52619675832](https://github.com/phlppgdfry/copilot-leerpad/actions/runs/52619675832):
+  [52621563923](https://github.com/phlppgdfry/copilot-leerpad/actions/runs/52621563923):
   **passed** on Python 3.11, 3.12, 3.13, and 3.14. Every matrix job completed
   the complete pytest suite, both repository validators, package build,
   distribution metadata check, and wheel/CLI/MCP entrypoint verification.
 - CodeQL run
-  [52619670474](https://github.com/phlppgdfry/copilot-leerpad/actions/runs/52619670474):
+  [52621558390](https://github.com/phlppgdfry/copilot-leerpad/actions/runs/52621558390):
   **passed** for both `Analyze (actions)` and `Analyze (python)`. The aggregate
-  CodeQL check also passed.
+  CodeQL check [162837382775](https://github.com/phlppgdfry/copilot-leerpad/runs/162837382775)
+  also passed.
 - `gh pr checks 22`: all seven reported checks passed.
-- At verification, GitHub reported the PR `OPEN`, `MERGEABLE`, and
-  `mergeStateStatus=CLEAN`. No formal GitHub review or review request was
-  present (`reviewDecision` empty). The independent Reviewer agent report is
-  separate and is not a formal human GitHub approval.
+- GitHub reported the PR `MERGED`; squash merge commit:
+  `38c52fe5c59cb98df3d384b3e4d08890bde1a2ff`.
+- No formal GitHub review or review request was present
+  (`reviewDecision` empty). The independent Reviewer agent report is separate
+  and is not a formal human GitHub approval.
 - The read-only branch protection endpoint reported that `main` is not
-  protected. No merge was performed.
+  protected. The merge used the repository-enabled squash method.
 - The installed VS Code CLI is version 1.151.1, but no GitHub Copilot
   extension appeared in `code --list-extensions`; no workspace MCP config was
   added and live Copilot discovery/invocation remains **NOT TESTED**.
+
+## Post-merge verification
+
+After synchronizing local `main` to
+`38c52fe5c59cb98df3d384b3e4d08890bde1a2ff`:
+
+- `python -m pytest -q`: **156 passed**, 1 AnyIO `CallSpec2` deprecation
+  warning.
+- Both repository validators passed.
+- `git diff --check 989ca6a7a67e8333d52f76ae11f399d404674586..HEAD` passed.
+- CLI smoke checks passed: add returned `5`, divide returned `4.0`, and
+  division by zero returned the expected error.
+- `calculator.py` and `calculator_cli.py` are unchanged from Lesson 13 main.
+- Local `main` matched `origin/main` and the working tree was clean.
 
 ## Latest revalidation after schema correction
 
@@ -131,6 +148,6 @@ exactly two alternatives and exact argument-property sets.
 
 ## Evidence limits
 
-- CI is verified for PR #22; the PR remains open and unmerged.
+- CI, merge, and post-merge local validation are verified for PR #22.
 - The SDK subprocess protocol test verifies local MCP interoperability, not
   Copilot discovery or use.
