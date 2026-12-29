@@ -3,9 +3,9 @@
 ## Status
 
 **Local implementation: PASS. Overall Lesson 14 technical status:
-CONDITIONAL PASS.** The local MCP implementation and tested behavior work, but
-Python 3.11–3.13/remote CI and live Copilot invocation remain unverified.
-Learning assessment is separate and pending. See
+CONDITIONAL PASS.** Local tests, all Python CI matrix jobs, and CodeQL passed.
+The PR remains unmerged, live Copilot invocation was unavailable, and the
+learning assessment is pending. See
 `test-evidence.md`, `final-audit.md`, `copilot-integration.md`, and
 `learning-assessment.md`.
 
@@ -27,15 +27,18 @@ Learning assessment is separate and pending. See
 - `git diff --check`, added-file whitespace checks, and scoped high-signal
   credential-marker scan: **PASS**; scope and limits are in
   `test-evidence.md`.
-- Independent Reviewer: **CONDITIONAL PASS**; the initial MINOR schema gap
-  was fixed, and the follow-up found no meaningful issue.
+- Independent Reviewer: **PASS**; the initial MINOR schema gap was fixed,
+  and the follow-up found no meaningful issue.
 - Independent Tester: **CONDITIONAL PASS**; follow-up assertion gap was
   tightened, and the latest focused/full tests passed.
 - Lesson 14 weighted evaluation: **89/100** (subjective reviewer judgment);
-  overall technical status remains conditional because remote CI/Python
-  matrix and live Copilot invocation are not verified.
-- Python 3.11–3.14 GitHub Actions: **NOT RUN** (no GitHub write or CI trigger).
+  overall lesson status remains conditional because the PR is not merged and
+  learning assessment is not complete.
+- PR #22: <https://github.com/phlppgdfry/copilot-leerpad/pull/22>, open,
+  targeting `main`; Python 3.11–3.14 CI and CodeQL passed.
+- Implementation commit: `125b07f6c16d38a87f46fa0373190aa8962e4ce7`.
+- Merge: **NOT PERFORMED**; separate explicit authorization required.
+- Issue: no Lesson 14 issue was created or closed.
 - Copilot live registration/discovery/invocation: **NOT TESTED / BLOCKED**.
 - Learning assessment and practical challenge: **PENDING learner response**.
-- No commit, push, pull request, issue change, merge, deployment, or release
-  was performed.
+- No deployment or release was performed.

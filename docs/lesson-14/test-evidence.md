@@ -68,8 +68,33 @@ the project and did not fail tests.
 | Scoped high-signal credential-marker scan | **Passed**, 17 scoped changed files; no token, access-key, or private-key markers found |
 
 The credential scan was a local marker-pattern scan, not a general-purpose
-secret-scanning product. The Python 3.11–3.14 CI matrix is configured but has
-not run remotely.
+secret-scanning product.
+
+## GitHub CI and PR evidence
+
+- PR: [#22](https://github.com/phlppgdfry/copilot-leerpad/pull/22), targeting
+  `main`.
+- Verified PR head: `125b07f6c16d38a87f46fa0373190aa8962e4ce7`;
+  base SHA: `989ca6a7a67e8333d52f76ae11f399d404674586`.
+- Python CI run
+  [52619675832](https://github.com/phlppgdfry/copilot-leerpad/actions/runs/52619675832):
+  **passed** on Python 3.11, 3.12, 3.13, and 3.14. Every matrix job completed
+  the complete pytest suite, both repository validators, package build,
+  distribution metadata check, and wheel/CLI/MCP entrypoint verification.
+- CodeQL run
+  [52619670474](https://github.com/phlppgdfry/copilot-leerpad/actions/runs/52619670474):
+  **passed** for both `Analyze (actions)` and `Analyze (python)`. The aggregate
+  CodeQL check also passed.
+- `gh pr checks 22`: all seven reported checks passed.
+- At verification, GitHub reported the PR `OPEN`, `MERGEABLE`, and
+  `mergeStateStatus=CLEAN`. No formal GitHub review or review request was
+  present (`reviewDecision` empty). The independent Reviewer agent report is
+  separate and is not a formal human GitHub approval.
+- The read-only branch protection endpoint reported that `main` is not
+  protected. No merge was performed.
+- The installed VS Code CLI is version 1.151.1, but no GitHub Copilot
+  extension appeared in `code --list-extensions`; no workspace MCP config was
+  added and live Copilot discovery/invocation remains **NOT TESTED**.
 
 ## Latest revalidation after schema correction
 
@@ -106,7 +131,6 @@ exactly two alternatives and exact argument-property sets.
 
 ## Evidence limits
 
-- No remote CI result is available; no push or pull request was made.
-- The remote Python matrix and GitHub Actions remain unverified.
+- CI is verified for PR #22; the PR remains open and unmerged.
 - The SDK subprocess protocol test verifies local MCP interoperability, not
   Copilot discovery or use.

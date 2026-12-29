@@ -5,8 +5,8 @@ implementation author does not substitute their results.
 
 | Role | Status | Evidence |
 |---|---|---|
-| Independent Tester | **CONDITIONAL PASS** | Full suite (156 passed), focused MCP suite (22 passed), both validators, package build/metadata, installed package CLI/MCP smoke, benchmark, and scoped credential scan passed on Python 3.14.10. See `test-evidence.md`. |
-| Independent Reviewer | **CONDITIONAL PASS** | No BLOCKER or MAJOR findings. One MINOR schema completeness finding was recorded; numeric bounds and operation labels are now represented in schemas and asserted by the subprocess client test. |
+| Independent Tester | **CONDITIONAL PASS** | Full suite (156 passed), focused MCP suite (22 passed), both validators, package build/metadata, installed package CLI/MCP smoke, benchmark, and scoped credential scan passed locally; CI passed on Python 3.11–3.14. Live Copilot integration was unavailable. See `test-evidence.md`. |
+| Independent Reviewer | **PASS** | No unresolved BLOCKER, MAJOR, or MINOR findings. The initial MINOR schema gap was corrected; the focused follow-up found no meaningful issue. |
 | Finding resolution | **PASS** | The Reviewer’s narrow follow-up found no meaningful issue and confirmed the prior MINOR finding resolved. The Tester passed focused protocol validation and identified a test-strength gap; exact schema alternatives and argument properties are now asserted. Focused and full suites pass after tightening. |
 
 ## Review finding and correction
@@ -26,7 +26,9 @@ implemented, and focused plus full suites were rerun.
 ## Remaining independent/remote evidence
 
 - The local review and test agents ran on Python 3.14.10.
-- Python 3.11–3.13 results and GitHub Actions remain pending an authorized PR.
+- GitHub Actions passed on Python 3.11–3.14; CodeQL passed for Actions and
+  Python. See `test-evidence.md`.
 - Live Copilot tool discovery and invocation remain not tested.
 - Tester/Reviewer results are independent agent assessments, not formal
   human approval.
+- The PR is open, unmerged, and has no formal GitHub review recorded.
