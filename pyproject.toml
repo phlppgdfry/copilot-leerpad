@@ -8,13 +8,14 @@ version = "1.0.0"
 description = "A simple calculator with a command-line interface."
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["mcp==2.4.1"]
 
 [project.scripts]
 calculator-cli = "calculator_cli:main"
+calculator-mcp = "calculator_mcp:main"
 
 [tool.setuptools]
-py-modules = ["calculator", "calculator_cli"]
+py-modules = ["calculator", "calculator_cli", "calculator_mcp"]
 
 [tool.pytest.ini_options]
 # Run the original calculator suite at the repository root.
