@@ -72,3 +72,56 @@ jobs:
           assert result.returncode == 0, result.stderr
           assert result.stdout == "", result.stdout
           '
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/wheel-env/bin/python" -c '
+          import asyncio
+          import tempfile
+          from pathlib import Path
+          from workflow_engine import (
+              Action,
+              SQLiteStore,
+              Step,
+              SuccessCriteria,
+              Task,
+              Workflow,
+              WorkflowEngine,
+          )
+
+          async def tool(name, arguments):
+              assert name == "calculator_add"
+              return {"operation": "add", "result": arguments["first"] + arguments["second"]}
+
+          async def smoke():
+              with tempfile.TemporaryDirectory() as directory:
+                  store = SQLiteStore(Path(directory) / "smoke.sqlite")
+                  workflow = Workflow(
+                      "wheel-smoke",
+                      (
+                          Step(
+                              "sum",
+                              "task",
+                              Action("calculator_add", {"first": 2, "second": 3}),
+                              success_criteria=SuccessCriteria("add", 5),
+                          ),
+                      ),
+                      (
+                          Task(
+                              "task",
+                              "packaged workflow smoke",
+                              ("sum",),
+                              role="calculator_operator",
+                              acceptance_criteria=("The expected sum is recorded.",),
+                          ),
+                      ),
+                      objective="Exercise the packaged workflow API.",
+                      scope="One local Calculator addition.",
+                      allowed_tools=("calculator_add",),
+                      evidence_requirements=("step_outputs",),
+                  )
+                  result = await WorkflowEngine(store, tool_runner=tool).run(workflow)
+                  assert result.state.value == "SUCCEEDED"
+                  assert result.outputs["sum"]["result"] == 5
+                  store.close()
+
+          asyncio.run(smoke())
+          '

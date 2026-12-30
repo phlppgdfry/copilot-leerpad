@@ -1,0 +1,307 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/copilot-leerpad/workflow-contract.schema.json",
+  "title": "Local workflow contract version 3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "plan_version",
+    "id",
+    "objective",
+    "scope",
+    "allowed_tools",
+    "evidence_requirements",
+    "failure_policy",
+    "tasks",
+    "steps",
+    "handoffs"
+  ],
+  "properties": {
+    "contract_version": { "const": 3 },
+    "plan_version": { "type": "integer", "minimum": 1 },
+    "id": { "$ref": "#/$defs/identifier" },
+    "objective": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "\\S"
+    },
+    "scope": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "allowed_tools": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": [
+        "calculator_add",
+        "calculator_subtract",
+        "calculator_multiply",
+        "calculator_divide",
+        "calculator_power",
+        "calculator_percentage",
+        "calculator_classify_number"
+      ] }
+    },
+    "evidence_requirements": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": [
+        "workflow_transitions",
+        "step_transitions",
+        "tool_attempts",
+        "tool_invocations",
+        "step_outputs",
+        "failure_records"
+      ] }
+    },
+    "failure_policy": { "enum": ["fail_fast", "continue_independent"] },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": { "$ref": "#/$defs/task" }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": { "$ref": "#/$defs/step" }
+    },
+    "handoffs": {
+      "type": "array",
+      "maxItems": 100,
+      "items": { "$ref": "#/$defs/handoff" }
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+    },
+    "jsonValue": {
+      "oneOf": [
+        { "type": ["null", "boolean", "integer", "number"] },
+        { "type": "string", "maxLength": 4096 },
+        {
+          "type": "array",
+          "maxItems": 100,
+          "items": { "$ref": "#/$defs/jsonValue" }
+        },
+        {
+          "type": "object",
+          "required": ["$ref"],
+          "additionalProperties": false,
+          "properties": {
+            "$ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}\\.result$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "not": { "required": ["$ref"] },
+          "maxProperties": 100,
+          "additionalProperties": { "$ref": "#/$defs/jsonValue" }
+        }
+      ]
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "step_ids", "role", "acceptance_criteria"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "role": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "step_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "acceptance_criteria": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "items": { "type": "string", "minLength": 1, "maxLength": 512 }
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "task_id",
+        "action",
+        "depends_on",
+        "retry_policy",
+        "timeout_seconds",
+        "success_criteria"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "task_id": { "$ref": "#/$defs/identifier" },
+        "action": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "arguments"],
+          "properties": {
+            "name": { "$ref": "#/$defs/identifier" },
+            "arguments": {
+              "type": "object",
+              "maxProperties": 100,
+              "additionalProperties": { "$ref": "#/$defs/jsonValue" }
+            }
+          }
+        },
+        "depends_on": {
+          "type": "array",
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "retry_policy": { "$ref": "#/$defs/retryPolicy" },
+        "timeout_seconds": { "type": "number", "exclusiveMinimum": 0, "maximum": 60 },
+        "approval_scope": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "success_criteria": { "$ref": "#/$defs/successCriteria" }
+      }
+    },
+    "retryPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_attempts", "backoff_seconds", "retryable_errors"],
+      "properties": {
+        "max_attempts": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "backoff_seconds": { "type": "number", "minimum": 0, "maximum": 30 },
+        "retryable_errors": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["transient_error", "timeout"] }
+        }
+      }
+    },
+    "successCriteria": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["expected_operation", "expected_result", "absolute_tolerance"],
+      "properties": {
+        "expected_operation": {
+          "enum": ["add", "subtract", "multiply", "divide", "power", "percentage", "classify_number"]
+        },
+        "expected_result": {
+          "oneOf": [
+            { "type": "number" },
+            { "type": "string", "maxLength": 128 }
+          ]
+        },
+        "absolute_tolerance": { "type": "number", "minimum": 0, "maximum": 0.000001 }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "expected_operation": { "const": "classify_number" }
+            },
+            "required": ["expected_operation"]
+          },
+          "then": {
+            "properties": {
+              "expected_result": {
+                "type": "string",
+                "enum": ["positive", "negative", "zero"]
+              },
+              "absolute_tolerance": { "const": 0 }
+            }
+          },
+          "else": {
+            "properties": {
+              "expected_result": { "type": "number" }
+            }
+          }
+        }
+      ]
+    },
+    "handoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "from_task", "to_task", "objective", "context", "inputs", "outputs",
+        "evidence", "allowed_capabilities", "acceptance_criteria", "blockers",
+        "approval_status"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "from_task": { "$ref": "#/$defs/identifier" },
+        "to_task": { "$ref": "#/$defs/identifier" },
+        "objective": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "\\S"
+        },
+        "context": {
+          "type": "object",
+          "maxProperties": 100,
+          "additionalProperties": { "$ref": "#/$defs/jsonValue" }
+        },
+        "inputs": { "$ref": "#/$defs/jsonObject" },
+        "outputs": { "$ref": "#/$defs/jsonObject" },
+        "evidence": {
+          "type": "array",
+          "maxItems": 100,
+          "items": { "$ref": "#/$defs/evidence" }
+        },
+        "allowed_capabilities": {
+          "type": "array",
+          "maxItems": 7,
+          "uniqueItems": true,
+          "items": { "enum": [
+            "calculator_add",
+            "calculator_subtract",
+            "calculator_multiply",
+            "calculator_divide",
+            "calculator_power",
+            "calculator_percentage",
+            "calculator_classify_number"
+          ] }
+        },
+        "acceptance_criteria": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "items": { "type": "string", "minLength": 1, "maxLength": 512 }
+        },
+        "blockers": {
+          "type": "array",
+          "maxItems": 50,
+          "items": { "type": "string", "minLength": 1, "maxLength": 512 }
+        },
+        "approval_status": { "enum": ["PENDING", "APPROVED", "REJECTED", "BLOCKED"] }
+      }
+    },
+    "jsonObject": {
+      "type": "object",
+      "maxProperties": 100,
+      "additionalProperties": { "$ref": "#/$defs/jsonValue" }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "subject", "details"],
+      "properties": {
+        "kind": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "subject": { "$ref": "#/$defs/identifier" },
+        "details": {
+          "type": "object",
+          "maxProperties": 100,
+          "additionalProperties": { "$ref": "#/$defs/jsonValue" }
+        }
+      }
+    }
+  }
+}
