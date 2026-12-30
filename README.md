@@ -273,6 +273,24 @@ python -m pytest -v tests/test_mcp_server.py tests/test_mcp_client.py
 Copilot is niet in deze workspace geconfigureerd of live geverifieerd. Zie
 de integratienotities voor de status en beperkingen.
 
+## Lesson 15: Local Workflow Engine
+
+Lesson 15 builds a deterministic, resumable workflow engine around a fixed
+allowlist of Calculator MCP tools. It uses versioned JSON contracts, explicit
+states, optional bound approval receipts, and a local SQLite database. It
+does not execute shell or Python code, and it does not claim real human
+approval or exactly-once execution.
+
+Start with the [Lesson 15 guide](docs/lesson-15/README.md) for the
+architecture, state machine, recovery, MCP integration, and security
+boundaries. Run the examples locally with an explicit database path:
+
+```bash
+workflow-engine-demo pipeline --database ./workflow-demo.sqlite
+workflow-engine-demo regression --database ./workflow-demo.sqlite
+workflow-engine-demo failure-recovery --database ./workflow-demo.sqlite
+```
+
 De CLI-tests starten echte subprocessen met `sys.executable -m calculator`.
 Daarmee controleren ze niet alleen de berekening, maar ook exitcodes, stdout,
 stderr, argparse-fouten en helptekst.
