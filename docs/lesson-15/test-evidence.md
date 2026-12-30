@@ -4,9 +4,11 @@
 
 - Repository: `/Users/philippegodfroy/Developer/copilot-leerpad`
 - Branch: `lesson-15/autonomous-agent-workflows`
-- HEAD: `ff195a19cb024e023f5e699200f46255dea0c7b1` (baseline; no commit created)
+- Base commit: `ff195a19cb024e023f5e699200f46255dea0c7b1`
+- Implementation commit: `bcf2cc04df122b44b396215c8697862e5ec38f93`
+- PR at CI verification: #25, head `d2233d30a5d149ffc7121d7747ca1197b2888231`
 - Runtime: macOS, Python 3.14.10, MCP SDK 2.4.1
-- Changes remain local, uncommitted, and unstaged.
+- PR: https://github.com/phlppgdfry/copilot-leerpad/pull/25
 
 ## Automated checks
 
@@ -14,9 +16,12 @@
 | --- | --- |
 | `python -m pytest -v` — parent run | 219 passed, 1 warning, 9.08s |
 | `python -m pytest -v` — independent Tester | 219 passed, 1 warning, 15.63s |
+| Final committed-tree `python -m pytest -q` | 219 passed, 1 warning, 16.74s |
 | `python scripts/validate_agent_workflow.py` | Passed |
 | `python scripts/validate_mcp_research.py docs/agent-evaluations/lesson-13-simulated-report.json` | Passed; report valid and read-only |
-| `git diff --check` and an untracked-file whitespace scan | Passed; the scan covered 28 untracked files |
+| `git diff --check` and an untracked-file whitespace scan | Passed; the scan covered 32 untracked files |
+| GitHub Python CI | Passed on Python 3.11, 3.12, 3.13, and 3.14 |
+| GitHub CodeQL | `Analyze (actions)`, `Analyze (python)`, and combined CodeQL checks passed |
 
 The warning comes from the installed AnyIO pytest plugin importing
 `_pytest.python.CallSpec2`, renamed to `CallSpec` and scheduled for removal in
@@ -56,9 +61,11 @@ verified division by zero returns the expected error and exit code 1.
 A credential-pattern scan reported one match at
 `tests/test_workflow_security.py:74`. It is a synthetic GitHub
 token-shaped value intentionally passed to a test that verifies secret-shaped
-evidence is rejected; it is not a credential. No real credential was found.
+evidence is rejected; it is not a credential. The commit-time Gitleaks hook
+passed after the other synthetic key fixture was expressed without a literal
+key/value secret pattern. No real credential was found.
 
-Validation ran locally on Python 3.14.10 only. GitHub Actions, the Python
-3.11–3.14 CI matrix, CodeQL, gh-aw, native agent execution, and a production
-human approval provider were not run. Timeout/cancellation cleanup was not
-separately asserted against a live MCP subprocess.
+Local validation ran on macOS/Python 3.14.10; GitHub Python CI passed on
+3.11–3.14 and CodeQL passed on the PR. gh-aw, native agent execution, and a
+production human approval provider were not run. Timeout/cancellation cleanup
+was not separately asserted against a live MCP subprocess.

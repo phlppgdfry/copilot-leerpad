@@ -9,16 +9,17 @@ Weighted points are `weight × rating ÷ 5`.
 | State consistency and recovery | 20% | 4.5/5 | 18 | Central FSM, SQLite transitions, persisted attempts, restart/recovery, retry limits, and terminal-state regressions pass. Exactly-once execution across SQLite and MCP is not promised; live subprocess cleanup under cancellation/timeout was not separately asserted. |
 | Security and authorization | 20% | 4/5 | 16 | Fixed local tool allowlist, strict validation, approval receipt binding, security tests, and no real secret findings. Approval is provider-bound but only a simulated provider is included; SQLite checksums are not cryptographic protection. |
 | Tool/MCP integration | 15% | 5/5 | 15 | Installed wheel ran the pipeline, seven-case regression workflow, and retry example over the official Calculator MCP stdio client. All succeeded with expected outputs and zero discrepancies. |
-| Testing and evidence | 10% | 4/5 | 8 | 219 tests, both validators, whitespace checks, package smoke, and independent Tester evidence pass. Only Python 3.14.10 was run locally; CI was not run and an existing AnyIO deprecation warning remains. |
+| Testing and evidence | 10% | 5/5 | 10 | 219 local tests, both validators, whitespace checks, and package smoke pass. GitHub Python CI passes on 3.11–3.14 and CodeQL passes. One existing AnyIO deprecation warning remains. |
 | Maintainability and documentation | 10% | 4/5 | 8 | Versioned schema, architecture/state/persistence/security/MCP/gh-aw documentation, evidence, audit, scorecard, and pending learning assessment are present. gh-aw and native multi-agent execution remain unverified; the evidence declaration is explicitly documented as non-gating. |
-| **Total** | **100%** |  | **85/100** | **Meets the numeric PASS threshold; overall verdict remains CONDITIONAL PASS because external and cross-version evidence is unavailable.** |
+| **Total** | **100%** |  | **87/100** | **Meets the numeric PASS threshold; overall verdict remains CONDITIONAL PASS because external integrations and production authorization are unverified.** |
 
 ## Verdict
 
-**CONDITIONAL PASS — 85/100.** No unresolved BLOCKER or MAJOR finding remains,
+**CONDITIONAL PASS — 87/100.** No unresolved BLOCKER or MAJOR finding remains,
 and the mandatory local tests, validators, persistence/recovery tests,
 approval-gate tests, repeatable execution, and real MCP workflow passed.
-Full PASS is withheld because GitHub CI and Python 3.11–3.14 matrix results,
-gh-aw execution, native agent orchestration, and production human approval
-are unverified. The non-gating semantics of `evidence_requirements` and the
-requirement for callers to provide typed steps are also documented limitations.
+GitHub Python CI passed on 3.11–3.14, and CodeQL passed. Full PASS is withheld
+because gh-aw execution, native agent orchestration, and production human
+approval are unverified. The non-gating semantics of `evidence_requirements`
+and the requirement for callers to provide typed steps are also documented
+limitations.

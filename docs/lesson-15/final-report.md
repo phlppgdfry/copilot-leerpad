@@ -2,18 +2,19 @@
 
 ## Assessment
 
-- **Technical status:** **CONDITIONAL PASS — 85/100**
+- **Technical status:** **CONDITIONAL PASS — 87/100**
 - **Learning assessment:** **EXTERNAL — CHATGPT**; the knowledge check and
   practical challenge remain pending.
 - **Branch:** `lesson-15/autonomous-agent-workflows`
 - **Base commit:** `ff195a19cb024e023f5e699200f46255dea0c7b1` (Lesson 14
   `origin/main` at local validation).
-- **GitHub delivery at local validation:** No commit, push, Issue/PR change,
-  merge, release, or deployment had been performed.
+- **Issue:** #24 (open).
+- **PR:** #25 (open against `main`).
+- **Implementation commit:** `bcf2cc04df122b44b396215c8697862e5ec38f93`.
 
 The score meets the rubric's numeric threshold, and no unresolved BLOCKER or
-MAJOR finding remains. The overall verdict is conditional because cross-version
-CI and external agent/gh-aw/human-approval integrations were not verified.
+MAJOR finding remains. The overall verdict remains conditional because
+gh-aw/native agent execution and production human approval were not verified.
 
 ## Architecture and execution
 
@@ -90,6 +91,9 @@ category being present.
 
 - Full suite: **219 passed**, one existing AnyIO `CallSpec2` deprecation
   warning.
+- GitHub Python CI: **passed** on Python 3.11, 3.12, 3.13, and 3.14.
+- GitHub security checks: CodeQL `Analyze (actions)`, `Analyze (python)`, and
+  the combined CodeQL check **passed**.
 - `validate_agent_workflow.py`: passed.
 - `validate_mcp_research.py`: passed; source report remains read-only.
 - Tracked and untracked whitespace checks: passed.
@@ -109,11 +113,11 @@ did not test clean network dependency resolution.
 
 ## CI, gh-aw, and learning
 
-GitHub Actions and CodeQL were not run because no PR was created. Python
-3.11–3.13 were not tested locally. The gh-aw extension is not installed; no
-workflow source or generated lock file was added, and gh-aw compilation or
-execution was not tested. The deterministic role adapter and approval
-provider are test/demo fixtures; native agent execution remains **NOT TESTED**.
+GitHub Python CI passed across Python 3.11–3.14, and CodeQL passed. The gh-aw
+extension is not installed; no workflow source or generated lock file was
+added, and gh-aw compilation or execution was not tested. The deterministic
+role adapter and approval provider are test/demo fixtures; native agent
+execution remains **NOT TESTED**.
 
 The learner assessment and practical challenge remain **PENDING**. No
 knowledge-check answers or learner demonstration were submitted, so this
@@ -121,8 +125,7 @@ technical report does not claim learning completion.
 
 ## Lesson 16 readiness
 
-The local engine is technically usable, but Lesson 15 is not fully complete:
-CI across supported Python versions and optional external integrations remain
-unverified, and the score is conditional. Do not treat this report as
-authorization to start Lesson 16, commit, push, or create GitHub resources.
-Separate explicit authorization is required before any external write.
+Lesson 15 is **not yet integrated into `main`**. Do not start Lesson 16 until
+the PR is merged and post-merge tests and both validators pass. This report
+does not authorize merging or closing Issue #24; those actions require separate
+explicit authorization.
