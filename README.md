@@ -291,6 +291,22 @@ workflow-engine-demo regression --database ./workflow-demo.sqlite
 workflow-engine-demo failure-recovery --database ./workflow-demo.sqlite
 ```
 
+## Lesson 16: Multi-Agent Collaboration
+
+Lesson 16 adds typed agent identities and roles, dependency-aware task
+decomposition, capability checks, bounded parallel scheduling, handoff
+validation with source-output provenance, conflict resolution, retry behavior,
+and deterministic execution evidence on top of the Lesson 15 workflow engine.
+Its four-role example runs Researcher, Developer, Tester, and Reviewer
+deterministic adapters; the Tester invokes the existing local Calculator MCP
+regression workflow using a caller-supplied SQLite database path.
+
+These adapters are simulations, not independent/native agents. Capability
+checks apply to calls made through the trusted in-process `TaskExecutionContext`;
+they are not an OS sandbox and cannot restrict arbitrary Python code in an
+untrusted runner. Native Copilot subagent execution is not assumed. Start with
+the [Lesson 16 guide](docs/lesson-16/README.md).
+
 De CLI-tests starten echte subprocessen met `sys.executable -m calculator`.
 Daarmee controleren ze niet alleen de berekening, maar ook exitcodes, stdout,
 stderr, argparse-fouten en helptekst.
